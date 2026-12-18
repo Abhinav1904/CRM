@@ -1,5 +1,5 @@
 export function Placeholder({ name }: { name: string }) {
   return (
-    <div className="rounded border bg-white p-8 text-sm text-gray-500">{name} screen: coming in a later step.</div>
+    <div className="rounded-xl border bg-card p-8 text-sm text-muted-foreground">{name} screen: coming in a later step.</div>
   );
 }

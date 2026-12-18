@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MAT Journals Panel",
-  description: "MAT Journals CRM",
+  title: "Theta Publishers Panel",
+  description: "Theta Publishers CRM",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

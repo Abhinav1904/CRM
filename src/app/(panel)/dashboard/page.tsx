@@ -1,28 +1,39 @@
 import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowUpRight, FileText, Receipt, Users } from "lucide-react";
 
 const STATS = [
-  { label: "Total Clients", value: 0, href: "/clients", color: "bg-blue-500" },
-  { label: "Total Invoice", value: 0, href: "/sales/invoices", color: "bg-green-500" },
-  { label: "Total Proforma Invoice", value: 8, href: "/sales/proforma", color: "bg-amber-500" },
+  { label: "Total Clients", value: 0, href: "/clients", icon: Users, dark: true },
+  { label: "Total Invoice", value: 0, href: "/sales/invoices", icon: Receipt },
+  { label: "Total Proforma Invoice", value: 8, href: "/sales/proforma", icon: FileText },
 ];
 
 export default function Dashboard() {
   return (
-    <div className="grid gap-6 md:grid-cols-3">
-      {STATS.map((s) => (
-        <Link key={s.label} href={s.href}>
-          <Card className="transition-shadow hover:shadow-md">
-            <CardContent className="space-y-3 pt-6">
-              <div className="text-3xl font-bold">{s.value}</div>
-              <div className="text-sm text-gray-600">{s.label}</div>
-              <div className="h-2 rounded bg-gray-200">
-                <div className={`h-2 rounded ${s.color}`} style={{ width: `${Math.min(100, s.value * 10)}%` }} />
-              </div>
-            </CardContent>
-          </Card>
-        </Link>
-      ))}
+    <div className="grid gap-5 md:grid-cols-3">
+      {STATS.map((s) => {
+        const Icon = s.icon;
+        return (
+          <Link
+            key={s.label}
+            href={s.href}
+            className={`group rounded-2xl p-6 transition-all hover:-translate-y-0.5 hover:shadow-xl ${
+              s.dark ? "bg-neutral-950 text-white" : "border bg-card text-foreground"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className={`grid size-10 place-items-center rounded-xl ${s.dark ? "bg-emerald-500 text-black" : "bg-emerald-50 text-emerald-700"}`}>
+                <Icon className="size-5" />
+              </span>
+              <ArrowUpRight className="size-5 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </div>
+            <div className="mt-8 text-5xl font-semibold tracking-tight">{s.value}</div>
+            <div className={`mt-1 text-sm ${s.dark ? "text-neutral-400" : "text-muted-foreground"}`}>{s.label}</div>
+            <div className={`mt-5 h-1.5 rounded-full ${s.dark ? "bg-white/10" : "bg-muted"}`}>
+              <div className="h-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-lime-400" style={{ width: `${Math.max(4, Math.min(100, s.value * 10))}%` }} />
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

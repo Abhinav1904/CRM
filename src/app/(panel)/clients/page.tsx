@@ -55,7 +55,7 @@ export default function ClientPage() {
   );
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="rounded border bg-white p-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="rounded-lg border bg-card p-6">
       <h2 className="mb-4 border-b pb-2 font-semibold">Customer Information</h2>
       <div className="grid gap-4 md:grid-cols-3">
         {field("collegeName", "College Name", (
@@ -85,7 +85,7 @@ export default function ClientPage() {
               <option>Mumbai</option>
               <option>Lucknow</option>
             </select>
-            <button type="button" className="whitespace-nowrap text-xs text-blue-600 hover:underline">Add City</button>
+            <button type="button" className="whitespace-nowrap text-xs text-primary hover:underline">Add City</button>
           </div>
         ))}
         {field("pinCode", "Pin Code")}

@@ -11,7 +11,7 @@ export function Sidebar({ open }: { open: boolean }) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ Client: true, CRM: true });
   return (
     <aside className={cn("w-60 shrink-0 border-r border-white/10 bg-sidebar text-sidebar-foreground", !open && "hidden")}>
-      <nav className="space-y-1 p-4"><p className="px-3 pb-2 pt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-emerald-500">// Menu</p>
+      <nav className="space-y-1 p-4"><p className="px-3 pb-2 pt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-emerald-500">{"// Menu"}</p>
         {NAV.map((g) => {
           const Icon = g.icon;
           if (g.href) {

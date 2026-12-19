@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { toast } from "sonner";
 import { Pencil, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Toaster } from "@/components/ui/sonner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { crm, useCrm } from "@/lib/crm-store";
+import { act, crm, useCrm } from "@/lib/crm-store";
 
 const schema = z.object({
   name: z.string().min(1, "Required"),
@@ -35,14 +34,11 @@ export default function ContactsPage() {
     defaultValues: defaults,
   });
 
-  const onSubmit = (v: Values) => {
-    if (editing) {
-      crm.updateContact(editing, v);
-      toast.success("Contact updated");
-    } else {
-      crm.addContact(v);
-      toast.success("Contact added");
-    }
+  const onSubmit = async (v: Values) => {
+    const ok = editing
+      ? await act(() => crm.updateContact(editing, v), "Contact updated")
+      : await act(() => crm.addContact(v), "Contact added");
+    if (!ok) return;
     setEditing(null);
     reset(defaults);
   };
@@ -136,7 +132,7 @@ export default function ContactsPage() {
                     size="icon"
                     variant="ghost"
                     aria-label="Delete"
-                    onClick={() => { crm.deleteContact(c.id); toast.success("Contact deleted"); }}
+                    onClick={() => act(() => crm.deleteContact(c.id), "Contact deleted")}
                   >
                     <Trash2 className="size-4" />
                   </Button>

@@ -1,10 +1,11 @@
 "use client";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { Contact } from "@/lib/crm-store";
+import type { Contact, Profile } from "@/lib/crm-store";
 
 export function ContactPicker({
-  contacts, selected, onChange, empty,
+  contacts, users, selected, onChange, empty,
 }: {
+  users: Profile[];
   contacts: Contact[];
   selected: Set<string>;
   onChange: (next: Set<string>) => void;
@@ -46,7 +47,7 @@ export function ContactPicker({
             <TableCell className="font-medium">{c.name}</TableCell>
             <TableCell>{c.organization}</TableCell>
             <TableCell>{c.mobile}</TableCell>
-            <TableCell>{c.assignedTo ?? <span className="text-muted-foreground">Unassigned</span>}</TableCell>
+            <TableCell>{users.find((u) => u.id === c.assignedTo)?.name ?? <span className="text-muted-foreground">Unassigned</span>}</TableCell>
           </TableRow>
         ))}
       </TableBody>

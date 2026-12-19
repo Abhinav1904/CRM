@@ -3,14 +3,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { BellRing, Check, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { crm, localToday, useCrm, USERS } from "@/lib/crm-store";
+import { act, crm, localToday, useCrm } from "@/lib/crm-store";
 import { cn } from "@/lib/utils";
 
 const today = localToday;
 const selectCls = "h-9 rounded-md border border-input bg-transparent px-3 text-sm";
 
 export default function TodayPage() {
-  const { contacts, followUps } = useCrm();
+  const { contacts, followUps, users } = useCrm();
   const [user, setUser] = useState("");
   const t = today();
   const byId = new Map(contacts.map((c) => [c.id, c]));
@@ -33,7 +33,7 @@ export default function TodayPage() {
         </div>
         <select className={selectCls} value={user} onChange={(e) => setUser(e.target.value)} aria-label="Filter by user">
           <option value="">All users</option>
-          {USERS.map((u) => <option key={u}>{u}</option>)}
+          {users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
         </select>
       </div>
 
@@ -61,15 +61,15 @@ export default function TodayPage() {
               <div className="mt-3 text-sm">
                 <span className="font-medium">{f.mode}</span>{f.notes && <> — {f.notes}</>}
               </div>
-              <div className="mt-1 text-xs text-muted-foreground">Assigned: {c?.assignedTo ?? "Unassigned"}</div>
+              <div className="mt-1 text-xs text-muted-foreground">Assigned: {users.find((u) => u.id === c?.assignedTo)?.name ?? "Unassigned"}</div>
               <div className="mt-4 flex items-center gap-2">
                 {c && (
                   <a href={`tel:${c.mobile}`} className="mr-auto inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
                     <Phone className="size-4" /> {c.mobile}
                   </a>
                 )}
-                <Button size="sm" onClick={() => crm.setFollowUpStatus(f.id, "Done")}><Check /> Done</Button>
-                <Button size="sm" variant="outline" onClick={() => crm.setFollowUpStatus(f.id, "Cancelled")}><X /> Cancel</Button>
+                <Button size="sm" onClick={() => act(() => crm.setFollowUpStatus(f.id, "Done"))}><Check /> Done</Button>
+                <Button size="sm" variant="outline" onClick={() => act(() => crm.setFollowUpStatus(f.id, "Cancelled"))}><X /> Cancel</Button>
               </div>
             </div>
           );

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Toaster } from "@/components/ui/sonner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { crm, localToday, useCrm, type FollowStatus } from "@/lib/crm-store";
+import { act, crm, localToday, useCrm, type FollowStatus } from "@/lib/crm-store";
 import { cn } from "@/lib/utils";
 
 const selectCls = "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm";
@@ -31,13 +31,11 @@ export default function FollowUpsPage() {
 
   const byId = new Map(contacts.map((c) => [c.id, c]));
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactId) return toast.error("Select a contact");
     if (!date) return toast.error("Pick a date");
-    crm.addFollowUp({ contactId, date, mode, notes, status: "Pending" });
-    toast.success("Follow-up scheduled");
-    setNotes("");
+    if (await act(() => crm.addFollowUp({ contactId, date, mode, notes, status: "Pending" }), "Follow-up scheduled")) setNotes("");
   };
 
   const rows = followUps
@@ -137,11 +135,11 @@ export default function FollowUpsPage() {
                   <TableCell className="text-right">
                     {f.status === "Pending" && (
                       <>
-                        <Button size="icon" variant="ghost" aria-label="Mark done" onClick={() => crm.setFollowUpStatus(f.id, "Done")}><Check className="size-4" /></Button>
-                        <Button size="icon" variant="ghost" aria-label="Cancel" onClick={() => crm.setFollowUpStatus(f.id, "Cancelled")}><X className="size-4" /></Button>
+                        <Button size="icon" variant="ghost" aria-label="Mark done" onClick={() => act(() => crm.setFollowUpStatus(f.id, "Done"))}><Check className="size-4" /></Button>
+                        <Button size="icon" variant="ghost" aria-label="Cancel" onClick={() => act(() => crm.setFollowUpStatus(f.id, "Cancelled"))}><X className="size-4" /></Button>
                       </>
                     )}
-                    <Button size="icon" variant="ghost" aria-label="Delete" onClick={() => crm.deleteFollowUp(f.id)}><Trash2 className="size-4" /></Button>
+                    <Button size="icon" variant="ghost" aria-label="Delete" onClick={() => act(() => crm.deleteFollowUp(f.id))}><Trash2 className="size-4" /></Button>
                   </TableCell>
                 </TableRow>
               );

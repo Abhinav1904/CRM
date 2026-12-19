@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { ArrowUpRight, FileText, Receipt, Users } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
 
 const STATS = [
-  { label: "Total Clients", value: 0, href: "/clients", icon: Users, dark: true },
+  { label: "Total Clients", value: 0, live: true, href: "/clients", icon: Users, dark: true },
   { label: "Total Invoice", value: 0, href: "/sales/invoices", icon: Receipt },
   { label: "Total Proforma Invoice", value: 8, href: "/sales/proforma", icon: FileText },
 ];
 
-export default function Dashboard() {
+export default async function Dashboard() {
+  const { count } = await (await createClient()).from("clients").select("*", { count: "exact", head: true });
+  const stats = STATS.map((s) => (s.live ? { ...s, value: count ?? 0 } : s));
   return (
     <div className="grid gap-5 md:grid-cols-3">
-      {STATS.map((s) => {
+      {stats.map((s) => {
         const Icon = s.icon;
         return (
           <Link

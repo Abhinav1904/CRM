@@ -2,12 +2,12 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Toaster } from "@/components/ui/sonner";
+import { act, crm, useCrm } from "@/lib/crm-store";
 
 const mobile = z.string().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile");
 const schema = z.object({
@@ -37,13 +37,17 @@ const defaults: Values = {
 const selectCls = "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm";
 
 export default function ClientPage() {
+  const { users } = useCrm();
   const { register, handleSubmit, reset, formState: { errors } } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: defaults,
   });
-  const onSubmit = (v: Values) => {
-    console.log(v);
-    toast.success("Client saved (mock)");
+  const onSubmit = async (v: Values) => {
+    const ok = await act(
+      () => crm.addClient({ ...v, assignedUser: v.user || null }),
+      "Client saved",
+    );
+    if (ok) reset(defaults);
   };
 
   const field = (name: keyof Values, label: string, input?: React.ReactNode) => (
@@ -55,7 +59,7 @@ export default function ClientPage() {
   );
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="rounded border bg-white p-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="rounded-lg border bg-card p-6">
       <h2 className="mb-4 border-b pb-2 font-semibold">Customer Information</h2>
       <div className="grid gap-4 md:grid-cols-3">
         {field("collegeName", "College Name", (
@@ -85,7 +89,7 @@ export default function ClientPage() {
               <option>Mumbai</option>
               <option>Lucknow</option>
             </select>
-            <button type="button" className="whitespace-nowrap text-xs text-blue-600 hover:underline">Add City</button>
+            <button type="button" className="whitespace-nowrap text-xs text-primary hover:underline">Add City</button>
           </div>
         ))}
         {field("pinCode", "Pin Code")}
@@ -98,8 +102,7 @@ export default function ClientPage() {
         {field("user", "User", (
           <select id="user" className={selectCls} {...register("user")}>
             <option value="">-- Select --</option>
-            <option>Admin</option>
-            <option>Sales 1</option>
+            {users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
           </select>
         ))}
         {field("remarks", "Remarks", <Textarea id="remarks" rows={2} {...register("remarks")} />)}

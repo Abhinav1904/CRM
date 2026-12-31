@@ -13,6 +13,16 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [info, setInfo] = useState("");
+
+  const forgot = async () => {
+    setError(""); setInfo("");
+    if (!supabaseConfigured) return setError("Supabase is not configured yet. Add your keys to .env.local.");
+    if (!email) return setError("Type your email above first, then press Forgot password.");
+    const { error } = await createClient().auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+    if (error) return setError(error.message);
+    setInfo("If that email is registered, a reset link is on its way.");
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +62,9 @@ export default function LoginPage() {
             <Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           {error && <p className="text-sm text-red-600">{error}</p>}
+          {info && <p className="text-sm text-emerald-700">{info}</p>}
           <Button type="submit" className="h-9 w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
+          <button type="button" onClick={forgot} className="w-full text-center text-sm text-primary hover:underline">Forgot password</button>
         </form>
       </div>
     </div>

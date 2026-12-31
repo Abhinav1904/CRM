@@ -132,3 +132,14 @@
   from { transform: translateX(100%); }
   to { transform: translateX(-100%); }
 }
+
+/* Print / Save-as-PDF: show only the document, not the panel chrome. Additive; no theme tokens touched. */
+@page { size: A4; margin: 12mm; }
+@media print {
+  /* Without this the browser drops background colours, so the green header and table bands vanish in the PDF. */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [data-print-hide] { display: none !important; }
+  main { padding: 0 !important; }
+  main > div { padding: 0 !important; }
+  body { background: #fff !important; }
+}

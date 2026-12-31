@@ -20,7 +20,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   };
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b border-emerald-600/40 bg-black px-5 text-white shadow-[0_1px_24px_-4px_rgba(16,185,129,0.5)]">
+      <header data-print-hide className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b border-emerald-600/40 bg-black px-5 text-white shadow-[0_1px_24px_-4px_rgba(16,185,129,0.5)]">
         <button
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
@@ -40,20 +40,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Bell className="size-5" />
             <span className="absolute right-2 top-2 size-2 animate-pulse rounded-full bg-emerald-500" />
           </button>
-          <div className="flex items-center gap-2 rounded-md border border-white/10 py-1 pl-1 pr-3 font-mono text-xs uppercase tracking-wider">
+          <Link href="/reset-password" title="Change password" className="flex items-center gap-2 rounded-md border border-white/10 py-1 pl-1 pr-3 font-mono text-xs uppercase tracking-wider hover:border-emerald-500/50">
             <span className="grid size-7 place-items-center rounded bg-emerald-600 font-bold text-white">{name.charAt(0).toUpperCase()}</span>
             {name}
-          </div>
+          </Link>
           <button onClick={signOut} aria-label="Sign out" title="Sign out" className="rounded-md p-2 text-neutral-400 hover:bg-emerald-600/20 hover:text-emerald-400"><LogOut className="size-5" /></button>
         </div>
       </header>
       <div className="flex flex-1">
         <Sidebar open={open} />
         <main className="min-w-0 flex-1">
-          <div className="overflow-hidden border-b border-emerald-600/15 bg-emerald-50 py-1.5 text-xs font-medium tracking-wide text-emerald-800">
+          <div data-print-hide className="overflow-hidden border-b border-emerald-600/15 bg-emerald-50 py-1.5 text-xs font-medium tracking-wide text-emerald-800">
             <div className="animate-[marquee_15s_linear_infinite] whitespace-nowrap">Welcome to Theta Publishers Panel</div>
           </div>
-          <div className="px-8 pb-2 pt-7">
+          <div data-print-hide className="px-8 pb-2 pt-7">
             <nav className="mb-1 text-[11px] font-medium uppercase tracking-widest text-neutral-500">
               <Link href="/dashboard" className="hover:text-emerald-700">Home</Link> / {group}
               {group !== title && <> / {title}</>}

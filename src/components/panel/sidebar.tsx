@@ -4,15 +4,17 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { NAV } from "@/lib/nav";
+import { isAdmin, useCrm } from "@/lib/crm-store";
 import { cn } from "@/lib/utils";
 
 export function Sidebar({ open }: { open: boolean }) {
   const pathname = usePathname();
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({ Client: true, CRM: true });
+  const { me } = useCrm();
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({ Client: true, Sale: true, CRM: true, Admin: true });
   return (
-    <aside className={cn("w-60 shrink-0 border-r border-white/10 bg-sidebar text-sidebar-foreground", !open && "hidden")}>
+    <aside data-print-hide className={cn("w-60 shrink-0 border-r border-white/10 bg-sidebar text-sidebar-foreground", !open && "hidden")}>
       <nav className="space-y-1 p-4"><p className="px-3 pb-2 pt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-emerald-500">{"// Menu"}</p>
-        {NAV.map((g) => {
+        {NAV.filter((g) => !g.adminOnly || isAdmin(me)).map((g) => {
           const Icon = g.icon;
           if (g.href) {
             return (
